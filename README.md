@@ -1,120 +1,295 @@
-# Student Internship Portal (MERN)
+# Student Internship Portal – MERN Stack
 
-A full-stack coursework implementation using React + Vite, React Router, Node.js, Express, Mongoose and MongoDB.
+## Project Overview
+
+The Student Internship Portal is a web application developed using the MERN stack. It allows students to explore available internships, view internship details, and submit internship applications.
+
+The application uses React for the frontend, Node.js and Express.js for the backend, and MongoDB for storing application records.
+
+## Technologies Used
+
+| Technology | Purpose |
+|---|---|
+| React.js | Frontend development |
+| Node.js | Backend runtime |
+| Express.js | REST API development |
+| MongoDB | Database |
+| Mongoose | MongoDB schema and model management |
+| Vite | Frontend development server |
+| React Router | Frontend navigation |
+| CSS | User interface styling |
+| Git & GitHub | Version control |
 
 ## Features
-- Internship list and details routes (`/internships`, `/internships/:id`)
-- Validated application form: name, email, roll number and selected internship
-- `fetch()` POST submission with success/error messages and duplicate-click protection
-- REST APIs: `GET /api/internships`, `GET /api/internships/:id`, `POST /api/applications`, `GET /api/applications`
-- Mongoose validation, async/await, centralized error handling and environment-based MongoDB connection
-- CORS configured for local development and the deployed frontend
 
-## 1. Requirements
-Install Node.js 20+ and npm. You need a MongoDB Atlas connection string or a local MongoDB instance.
+- View available internships.
+- Search and explore internship opportunities.
+- View individual internship details.
+- Submit internship applications.
+- Validate application form inputs.
+- Store application records in MongoDB.
+- Retrieve submitted applications.
+- Handle API errors and duplicate applications.
 
-## 2. Configure backend
+## Project Structure
+
+```text
+projectfullstack/
+│
+├── client/
+│   └── src/
+│       ├── main.jsx
+│       ├── App.jsx
+│       ├── api.js
+│       └── styles.css
+│
+├── server/
+│   └── src/
+│       ├── server.js
+│       ├── routes/
+│       ├── models/
+│       ├── middleware/
+│       └── data/
+│
+└── README.md
+```
+
+## Application Architecture
+
+### Frontend
+
+The frontend is developed using React.js.
+
+- `main.jsx` initializes the React application and BrowserRouter.
+- `App.jsx` contains the main components and application routes.
+- `api.js` handles HTTP communication with the backend.
+- `styles.css` contains global styling.
+
+### Backend
+
+The backend uses Node.js and Express.js.
+
+- Handles incoming API requests.
+- Provides internship information.
+- Accepts and processes applications.
+- Uses centralized error handling.
+- Communicates with MongoDB through Mongoose.
+
+### Database
+
+MongoDB is used to store student application records.
+
+The Application model contains:
+
+- studentName
+- email
+- rollNumber
+- internshipId
+- internshipTitle
+
+Mongoose schema validation and a compound unique index on email and internshipId help maintain data consistency and prevent duplicate applications for the same internship.
+
+**Note:** Internship catalogue information is maintained as static data in the backend. Application records are stored in MongoDB.
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check backend health |
+| GET | `/api/internships` | Retrieve internships |
+| GET | `/api/internships/:id` | Retrieve internship details |
+| POST | `/api/applications` | Submit an application |
+| GET | `/api/applications` | Retrieve applications |
+
+## Installation and Setup
+
+### Prerequisites
+
+- Node.js
+- npm
+- MongoDB database
+- Git
+
+### 1. Clone the repository
+
 ```bash
-cd server
-npm install
+git clone https://github.com/dharsh455/projectfullstack.git
+cd projectfullstack
 ```
-Copy `.env.example` to `.env` and set `MONGODB_URI`. Example:
-```env
-PORT=5000
-MONGODB_URI=mongodb+srv://<username>:<password>@<cluster-host>/internship_portal?retryWrites=true&w=majority
-CLIENT_URL=http://localhost:5173
-```
-Replace placeholders with your actual Atlas details. Do not commit `.env`.
 
-Start backend:
-```bash
-npm run dev
-```
-Health check: `http://localhost:5000/api/health`
+### 2. Install frontend dependencies
 
-## 3. Configure frontend
-Open another terminal:
 ```bash
 cd client
 npm install
 ```
-Copy `.env.example` to `.env`:
+
+### 3. Install backend dependencies
+
+Open another terminal:
+
+```bash
+cd server
+npm install
+```
+
+### 4. Configure environment variables
+
+Create the backend `.env` file inside the server folder.
+
+```env
+MONGODB_URI=your_mongodb_connection_string
+PORT=5000
+CLIENT_URL=http://localhost:5173
+```
+
+Configure the frontend API URL in the client environment if required:
+
 ```env
 VITE_API_URL=http://localhost:5000/api
 ```
-Start frontend:
+
+Replace the MongoDB connection string with your own connection string. Never upload database credentials or secrets to GitHub.
+
+### 5. Run the application
+
+Run the frontend and backend using the scripts available in their respective `package.json` files.
+
+Check available scripts with:
+
 ```bash
-npm run dev
+npm run
 ```
-Open the Vite URL shown in the terminal (usually `http://localhost:5173`).
 
-## 4. API routes
-| Method | Endpoint | Purpose |
-|---|---|---|
-| GET | `/api/health` | API health check |
-| GET | `/api/internships` | List available internships |
-| GET | `/api/internships/:id` | Internship details |
-| POST | `/api/applications` | Validate and save application |
-| GET | `/api/applications` | Retrieve saved applications |
+Start the appropriate development script in each terminal.
 
-Example POST body:
-```json
-{
-  "studentName": "Demo Student",
-  "email": "demo@example.com",
-  "rollNumber": "24BCS001",
-  "internshipId": "frontend-intern"
-}
-```
-Internship data is intentionally seeded in code so the app can run immediately. Applications are stored in MongoDB.
+## Application Screenshots
 
-## 5. Git workflow requested by ByteXL
-Run from the project root:
-```bash
-git init
-git add .
-git commit -m "Build Student Internship Portal"
-git branch -M main
-git checkout -b rollno_v1
-git add .
-git commit -m "Implement internship list, details and application flow"
-git checkout main
-git merge rollno_v1
-git remote add origin https://github.com/YOUR_USERNAME/student-internship-portal.git
-git push -u origin main
-git push -u origin rollno_v1
-```
-Replace the remote URL with your own repository URL. If your instructor expects an existing repository, clone it first and copy these project files into it rather than creating a disconnected repository.
+Add actual screenshots of your running application in the `screenshots` folder.
 
-## 6. Deploy backend (Render example)
-1. Push this repository to GitHub.
-2. Create a new Web Service on Render and select the repository.
-3. Set **Root Directory** to `server`.
-4. Build command: `npm install`
-5. Start command: `npm start`
-6. Add environment variables:
-   - `MONGODB_URI` = your MongoDB Atlas URI
-   - `CLIENT_URL` = your deployed Vercel URL, e.g. `https://your-app.vercel.app`
-   - `NODE_ENV` = `production`
-7. Deploy and test `https://YOUR-RENDER-SERVICE.onrender.com/api/health`.
+### Home Page
 
-## 7. Deploy frontend (Vercel)
-1. Import the GitHub repository into Vercel.
-2. Set **Root Directory** to `client`.
-3. Framework preset: Vite.
-4. Add environment variable `VITE_API_URL` = `https://YOUR-RENDER-SERVICE.onrender.com/api`
-5. Deploy / redeploy after adding the variable.
+![Home Page](screenshots/home.png)
 
-If you change the backend URL or environment variables, redeploy the frontend. `VITE_API_URL` is embedded at build time.
+### Internship Details
 
-## 8. Verify and take screenshots
-1. Open the deployed site and submit a valid application.
-2. Capture a screenshot showing the success message.
-3. Open `/api/applications` on the backend URL (or use the app's **View submitted applications** section) and capture a screenshot showing the saved record.
-4. Include your Git repository URL and deployed frontend URL in your ByteXL submission.
-5. Use real URLs from your deployments; do not submit placeholder URLs.
+![Internship Details](screenshots/internship-details.png)
 
-## Notes
-- The API returns application records with timestamps.
-- The public GET endpoint is intended for coursework demonstration. For a production portal, add authentication/authorization and restrict access to personal application data.
-- The internship catalogue is a static sample list; replace it with a database collection if your task requires internship administration.
+### Application Form
+
+![Application Form](screenshots/application-form.png)
+
+### Applications Page
+
+![Applications Page](screenshots/applications.png)
+
+## Code0 AI-Assisted Development Activities
+
+Code0 was used as a development assistance tool to analyze the existing project. The following activities were performed without modifying application source files.
+
+### Activity 1: Project Architecture Analysis
+
+**Objective:** Understand the overall project structure and request flow.
+
+**Code0 assistance:**
+- Mapped the React frontend and Express backend.
+- Identified the main project files and responsibilities.
+- Traced communication between frontend, API routes, and MongoDB.
+
+**Independent verification:** Reviewed the existing project files and their implementation.
+
+**Outcome:** Understood the overall MERN application architecture.
+
+### Activity 2: Backend API and Security Audit
+
+**Objective:** Review backend routes, validation, and security.
+
+**Code0 assistance:**
+- Analyzed internship and application API routes.
+- Reviewed request validation and error handling.
+- Identified potential security and data-access concerns.
+- Highlighted the risk of public access to student application information.
+
+**Independent verification:** Reviewed the existing Express routes and backend middleware.
+
+**Outcome:** Identified backend limitations and possible security improvements.
+
+### Activity 3: MongoDB and Mongoose Analysis
+
+**Objective:** Understand database integration.
+
+**Code0 assistance:**
+- Reviewed MongoDB connection configuration.
+- Analyzed the Application schema and validation rules.
+- Identified the compound unique index.
+- Examined database create and read operations.
+- Identified database-related limitations.
+
+**Independent verification:** Reviewed the Mongoose model, database connection, and application routes.
+
+**Outcome:** Understood how application records are stored and retrieved.
+
+### Activity 4: React Frontend Analysis
+
+**Objective:** Understand frontend implementation.
+
+**Code0 assistance:**
+- Analyzed React component structure.
+- Reviewed React Router implementation.
+- Examined state management using useState.
+- Reviewed useEffect and API integration.
+- Identified frontend maintainability limitations.
+
+**Independent verification:** Reviewed main.jsx, App.jsx, api.js, and styles.css.
+
+**Outcome:** Understood frontend navigation, state management, and communication with the backend.
+
+### Activity 5: Application Workflow Testing Review
+
+**Objective:** Identify important application test cases.
+
+**Code0 assistance:**
+- Identified test cases for internship listing and details.
+- Reviewed application submission and retrieval workflows.
+- Identified validation and duplicate application scenarios.
+- Examined backend error-handling scenarios.
+- Identified missing test coverage and possible edge cases.
+
+**Independent verification:** Reviewed the existing routes, validation logic, and database operations.
+
+**Outcome:** Prepared suggested test cases and identified areas requiring further testing.
+
+**Important:** These activities involved read-only analysis. No application source code was modified by Code0 during these reviews. Suggested test cases are not claimed as executed tests.
+
+## Known Limitations
+
+- Most frontend components are maintained in a single App.jsx file.
+- The application does not currently implement authentication.
+- The application retrieval endpoint is publicly accessible and exposes student information.
+- Internship catalogue data is static.
+- Automated frontend and backend test suites are not currently available.
+- API pagination and advanced access control are not implemented.
+- Additional validation and security improvements are possible.
+
+## Future Enhancements
+
+- Implement student and administrator authentication.
+- Add role-based access control.
+- Improve API security and data privacy.
+- Add automated testing.
+- Introduce pagination and advanced filtering.
+- Separate frontend components into individual files.
+- Improve deployment configuration.
+
+## Repository
+
+GitHub: https://github.com/dharsh455/projectfullstack
+
+## Developer
+
+**Priyadharshan R**  
+B.E. Computer Science and Engineering  
+Kumaraguru College of Technology
+
+**Project:** Student Internship Portal  
+**Technology:** MERN Stack
